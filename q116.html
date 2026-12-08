@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VMware 2V0-17.25 – Luyện thi VCF 9.0 Administrator</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b1120; --card:#151f33; --panel2:#1b2940; --ink:#edf3ff; --muted:#9aaccc; --line:#2e405c;
+  --accent:#64b7ff; --accent-soft:#142f50; --brand:#1978e1;
+  --ok:#52d6aa; --ok-soft:#123e38; --bad:#ff8397; --bad-soft:#3c2035; --warn:#ffd081; --warn-soft:#3a2f12;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:14px 20px;position:sticky;top:0;z-index:5}
+.hrow{max-width:1100px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{font-size:1.05rem;margin:0;flex:1 1 260px;font-weight:700}
+h1 small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.bar{flex:1 1 220px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.stat{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:8px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+main{max-width:1100px;margin:0 auto;padding:20px;display:grid;grid-template-columns:240px 1fr;gap:20px}
+@media(max-width:820px){main{grid-template-columns:1fr;padding:12px}}
+aside{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;align-self:start;position:sticky;top:78px;max-height:calc(100vh - 100px);overflow:auto}
+@media(max-width:820px){aside{position:static;max-height:none}#nav-wrap{display:none}#nav-wrap.open{display:block}}
+aside h2{font-size:.9rem;margin:0 0 10px}
+.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.nav button{padding:6px 0;border:1px solid var(--line);border-radius:6px;background:transparent;font-size:.8rem}
+.nav button.cur{outline:2px solid var(--accent);outline-offset:1px}
+.nav button.done{background:var(--accent-soft);border-color:var(--accent)}
+.nav button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.nav button.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opts{margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:.88rem}
+.opts label{display:flex;gap:8px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.qmeta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.85rem;margin-bottom:10px;flex-wrap:wrap}
+.tag{background:var(--accent-soft);color:var(--accent);padding:2px 10px;border-radius:99px;font-size:.78rem}
+.qtext{white-space:pre-wrap;font-size:1.05rem;margin:0 0 18px}
+.choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--line);background:transparent;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.choice:hover:not(.locked){border-color:var(--accent)}
+.choice .k{flex:0 0 28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.choice.multi .k{border-radius:6px}
+.choice.sel{border-color:var(--accent);background:var(--accent-soft)}
+.choice.sel .k{background:var(--accent);border-color:var(--accent);color:#fff}
+.choice.locked{cursor:default}
+.choice.right{border-color:var(--ok);background:var(--ok-soft)}
+.choice.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.choice.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.95rem}
+.feedback.ok{background:var(--ok-soft);color:var(--ok)}
+.feedback.bad{background:var(--bad-soft);color:var(--bad)}
+.fixed{margin-top:10px;background:var(--warn-soft);color:var(--warn);padding:8px 12px;border-radius:8px;font-size:.85rem}
+.ctrl{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.ctrl .sp{flex:1}
+.res h2{margin-top:0}
+.flt{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.flt h2{font-size:.9rem;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:5px 11px;font-size:.82rem}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip small{opacity:.8;margin-left:3px}
+.tag.n1{background:var(--ok-soft);color:var(--ok)}
+.tag.nm{background:var(--warn-soft);color:var(--warn)}
+.nav button.m{border-bottom:3px solid var(--warn)}
+.empty{color:var(--muted);padding:10px 0}
+.score{font-size:2.4rem;font-weight:800}
+.rev{border-top:1px solid var(--line);padding:12px 0;font-size:.92rem}
+.rev b{color:var(--ok)}
+.rev .you{color:var(--bad)}
+
+/* Giao diện tối giống file 161 câu */
+body{background:radial-gradient(circle at 85% 0,#1b3153 0,transparent 35%),var(--bg);background-attachment:fixed;font-size:15px}
+header{background:rgba(21,31,51,.94);backdrop-filter:blur(6px)}
+aside,.card{background:var(--card);border-radius:17px}
+.btn{background:var(--panel2);border-radius:10px;padding:10px 15px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.bar{background:#283950}
+.bar>i{background:var(--accent)}
+.choice{background:#101b2f;border-radius:11px}
+.choice:hover:not(.locked){border-color:#6293c6}
+.choice .k{color:var(--accent);border-color:var(--line)}
+.choice.sel{border-color:var(--accent);background:var(--accent-soft)}
+.choice.sel .k{background:var(--accent);border-color:var(--accent);color:#0b1120}
+.choice.right{border-color:#298e72;background:var(--ok-soft)}
+.choice.right .k{background:var(--ok);border-color:var(--ok);color:#0b1120}
+.choice.wrong{border-color:#ac4960;background:var(--bad-soft)}
+.choice.wrong .k{background:var(--bad);border-color:var(--bad);color:#0b1120}
+.tag{background:#273e5c;color:#c8ddf7}
+.tag.n1{background:#195042;color:#91f3cd}
+.tag.nm{background:#4a3a14;color:var(--warn)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.nav button{background:var(--panel2)}
+.nav button.done{background:#235b52;border-color:#327e70}
+.nav button.ok{background:#195042;border-color:#298e72;color:#91f3cd}
+.nav button.bad{background:#613043;border-color:#ac4960;color:#ffb5c0}
+.nav button.cur{outline:2px solid var(--accent)}
+.feedback.ok{background:#195042;color:#91f3cd}
+.feedback.bad{background:#613043;color:#ffb5c0}
+.fixed{background:var(--warn-soft);color:var(--warn)}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <h1>VMware 2V0-17.25 – VCF 9.0 Administrator<small>116 câu luyện tập (63 câu 1 đáp án · 53 câu nhiều đáp án) · đáp án đúng được ẩn cho tới khi bạn trả lời</small></h1>
+    <div class="bar" aria-hidden="true"><i id="pb"></i></div>
+    <div class="stat" id="stat"></div>
+    <button class="btn" id="navToggle" style="display:none">Danh sách câu</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="flt">
+      <h2>Phân loại theo số đáp án đúng</h2>
+      <div class="chips" id="flt"></div>
+    </div>
+    <div id="nav-wrap">
+      <h2>Danh sách câu hỏi</h2>
+      <div class="nav" id="nav"></div>
+    </div>
+    <div class="opts">
+      <label><input type="radio" name="mode" value="practice" checked> Luyện tập: hiện đúng/sai ngay</label>
+      <label><input type="radio" name="mode" value="exam"> Thi thử: chỉ xem kết quả ở cuối</label>
+      <label><input type="checkbox" id="shuf"> Trộn thứ tự câu hỏi</label>
+      <button class="btn" id="restart">Làm lại từ đầu</button>
+    </div>
+  </aside>
+  <section id="view"></section>
+</main>
+
+<script>
+/* Dữ liệu: [số câu, nội dung, [các đáp án A,B,C...], đáp án đúng]
+   Các câu đã sửa theo ghi chú gạch/viết tay trong PDF: 19, 20, 67, 71, 72, 100 */
+const FIXED = new Set([19,20,67,71,72,100]);
+const DATA = [
+[1,"Which statement best defines the fundamental purpose of a Workload Domain in a VMware Cloud Foundation architecture?",["It is a policy-based logical construct that provides a dedicated pool of resources (compute, storage, networking) for hosting tenant applications and workloads.","It is a logical unit that contains the core management components of VCF, such as SDDC Manager and vCenter Server.","It is a physical rack of servers pre-configured with ESXi and designated exclusively for disaster recovery operations.","It is a software appliance responsible for automating the lifecycle management and patching of all VCF components."],"A"],
+[2,"A Solutions Architect is designing the networking for a new VCF instance. The design requires logical separation of different traffic types for security and performance reasons. The Planning and Preparation Workbook is being used. The design calls for the following networks on the vSphere Distributed Switch (VDS) for the management domain:\n• Network Management\n• vSAN Network\n• vMotion Network\n• Host Overlay Network\nWhich two of these traffic types are the most foundational, requiring their own dedicated VMkernel adapters on each ESXi host for the VCF management domain to be deployed and function? (Choose 2.)",["Host Overlay","vMotion","Management","vSAN"],"CD"],
+[3,"A vSphere administrator needs to ensure that VM encryption keys are always stored externally for compliance reasons. Which component is essential in such a setup?",["Enhanced vMotion Compatibility (EVC) cluster","KMS (Key Management Server) configured in vCenter","TPM 2.0 module on each ESXi host","Realize Operations Manager integration"],"B"],
+[4,"Which three statements are characteristics of a VMware Cloud Foundation (VCF) private cloud? (Choose three.)",["VCF supports only the industry and regulatory compliance offered by the cloud service provider.","VCF offers automation of operations and the ability to optimize network services.","VCF supports the provisioning of both VMs and containers.","VCF supports only vSAN storage technology.","VCF offers manual scalability of the environment through configurations or custom scripts.","VCF offers the ability to configure full isolation of organizations in the private cloud."],"BCF"],
+[5,"An administrator is deciding on a storage solution to create the first management workload domain for a new VMware Cloud Foundation (VCF) instance. Which three storage solutions can the administrator use as principal storage? (Choose three.)",["NVMe/TCP","VMFS on Fibre Channel (FC)","NFSv3","vSAN OSA","Virtual Volumes (vVols)"],"BCD"],
+[6,"An administrator is tasked with configuring a storage solution within a VMware Cloud Foundation (VCF) environment. The storage must be accessible to both client workstations and virtual machines. Which VCF feature should an administrator configure to satisfy the requirement?",["vSAN Storage Cluster","local VMFS Datastore","vSAN Stretched Cluster","vSAN File services"],"D"],
+[7,"An administrator has connected two virtual machines on the same overlay segment. Ping between both virtual machines is successful. What type of network boundary does this represent?",["Layer 2 bridge","Layer 2 broadcast domain","Layer 2 VPN","Layer 3 route"],"B"],
+[8,"An administrator has been tasked to create a new cluster in an existing VMware Cloud Foundation (VCF) instance. The hosts within the cluster have different generation Intel processors. What feature must be configured on the cluster to ensure VMware Distributed Resource Scheduler (DRS) is able to automatically move Virtual Machines within the cluster?",["Enhanced vMotion Compatibility","vSphere Fault Tolerance","vSphere Availability","Host Affinity Rules"],"A"],
+[9,"During a vMotion migration, the memory contents of a running VM are transferred between hosts. Which vSphere feature can help accelerate this process if the source and destination hosts are using hardware-based RDMA or high-speed interconnects?",["vSphere vMotion with Multi-NIC support","Proactive HA","EVC","vSphere VM Encryption"],"A"],
+[10,"Which vSphere feature helps you reclaim idle or unused disk space within guest operating systems by coordinating the hypervisor and OS?",["Ballooning","Transparent Page Sharing","Storage I/O Control","UNMAP/Guest OS trim"],"D"],
+[11,"Which methods can help encrypt or protect data stored within a VMware environment?",["vSAN Encryption for hyper-converged storage","VM Encryption for individual VMs' virtual disks","Storing all VM data on ephemeral port groups","Enabling ESXi secure logging"],"AB"],
+[12,"In a mixed workload environment, which strategy best helps ensure that mission-critical VMs receive sufficient CPU and memory resources?",["Configure Resource Pools with high Shares for important VMs","Disable HA on less critical VMs","Use an external load balancer on all VMs","Turn off DRS migrations for critical VMs"],"A"],
+[13,"Which vSphere feature simplifies agentless antivirus and antimalware scanning in guest operating systems?",["vShield Endpoint (Guest Introspection)","vSphere Replication","vSAN Encryption","Enhanced vMotion Compatibility"],"A"],
+[14,"A cluster has Enhanced vMotion Compatibility (EVC) enabled. Which statements accurately describe the function and limitations of EVC?",["It masks CPU feature sets to the lowest common denominator across hosts","It enables cross-vCenter migration with different vCenter versions","It allows live migration of VMs even with different CPU generations","Once VMs are powered on, changing the EVC mode might require shutting them down"],"ACD"],
+[15,"How do virtual machine (VM) storage policies in a VMware vSphere environment contribute to optimizing resource utilization, ensuring data availability, and meeting application-specific requirements?",["By guaranteeing storage IOPs for a particular virtual machine","By regulating and optimizing storage traffic between virtual machines","By streamlining the process of automating virtual machine backups","By defining and enforcing storage requirements, such as performance, availability, and redundancy"],"D"],
+[16,"What is the purpose of Istio Service Mesh?",["Provides service discovery across multiple clusters.","Provides an infrastructure layer that makes communication between applications possible, structured, and observable.","Provides dynamic application load balancing and autoscaling across multiple clusters and sites.","Provides a centralized, global routing table to simplify and optimize traffic management."],"B"],
+[17,"Which statement describes a Container Storage Interface (CSI) in vSphere Supervisor?",["It is a plug-in that only works with vSphere object storage.","It is a plug-in that allows providers to expose storage as persistent storage.","It is a plug-in that is only used for clusters which require cloud native storage.","It is a plug-in that is required for ephemeral storage."],"B"],
+[18,"A VI Administrator is filling out the Planning and Preparation Workbook for a new VMware Cloud Foundation deployment. Their goal is to deploy a single VCF instance with a consolidated architecture. An excerpt from the workbook's network configuration section is provided below:\n\n\"networkSpecs\": {\n  \"vcfNetworks\": [\n    { \"name\": \"Management\", \"vlanId\": 10, \"MTU\": 1500, \"gateway\": \"172.16.10.1\", \"subnetMask\": \"255.255.255.0\" },\n    { \"name\": \"vSAN\", \"vlanId\": 20, \"mtu\": 9000, \"gateway\": \"172.16.20.1\", \"subnetMask\": \"255.255.255.0\" }\n  ],\n  \"sddcManagerSpec\": { \"hostname\": \"vcf-sddc-manager.corp.local\", \"ipAddress\": \"172.16.10.11\", \"network\": \"Management\" }\n}\n\nBased on the provided data, which component will be deployed by the VCF Installer to orchestrate the bring-up process and become the central management point for the entire VCF instance?",["SDDC Manager","vCenter Server","VCF Fleet Manager","NSX Manager"],"A"],
+[19,"An administrator has been tasked with deploying a VCF-Aware VMware Aria Suite Lifecycle within a newly provisioned VMware Cloud Foundation environment. Which four details will the Cloud Administrator require to complete the deployment via SDDC Manager? (Choose four.)",["The FQDN of the Aria Suite Lifecycle appliance","The FQDN of the Aria Suite Lifecycle cluster","A free IP address on the VMware NSX Tier 0","The password for the root account","A free IP Address within the cross-region virtual network segment","The password for the vcfadmin@local account","The password for the admin@local account"],"ADEF"],
+[20,"When commissioning new hosts in VMware Cloud Foundation, which three parameters must be provided? (Choose three.)",["Network Pool Name","Storage Type","Hardware Type","SSO Domain Name","ESXi Version","Username"],"ABF"],
+[21,"When planning to migrate from an external Platform Services Controller (PSC) architecture to an embedded PSC in vCenter Server Appliance (VCSA), which critical step must be performed first to ensure a supported migration path?",["Adding an extra vNIC to the PSC for data replication","Confirming that the vCenter and PSC are at the same version and build","Placing the PSC in Maintenance Mode","Detaching all ESXi hosts from vCenter prior to migration"],"B"],
+[22,"What are three prerequisites for deploying an NSX Edge cluster in a VMware Cloud Foundation solution? (Choose three.)",["Verify that the NSX host overlay VLAN and NSX Edge overlay VLAN are routed to each other.","Set up VSAN storage policies for the Edge VMs.","Create DNS entries for the NSX Edge nodes.","Install Aria Operations and enable Edge Cluster monitoring.","Assign separate VLAN IDs and subnets for the NSX host overlay and NSX Edge overlay networks."],"ACE"],
+[23,"An administrator has been tasked with deploying a new VMware Cloud Foundation (VCF) instance using a supported VCF Operations model that has the smallest possible resource footprint. Which VCF Operations deployment model should the administrator use?",["Continuous Availability","High Availability","Simple","Stretched Cluster"],"C"],
+[24,"An administrator is preparing to deploy a new VMware Cloud Foundation (VCF) fleet to an environment that does not have Internet access. Which two binaries must be uploaded to the VCF Installer appliance before initiating the deployment? (Choose two.)",["ESX","VCF Operations","NSX","Lifecycle Manager","Identity Broker"],"BC"],
+[25,"An administrator plans to deploy a workload domain with VMware Virtual Machine File System on Fibre Channel (VMFS-FC) as principal storage. What must be completed before the hosts can be commissioned?",["Configure two 10 Gbps NICs for the storage network.","Mount the VMFS datastore(s) on all the hosts.","Enable pass-through mode on the storage controller.","Create a network pool for the storage network."],"B"],
+[26,"An administrator is tasked with creating a new VLAN-backed segment in a VMware Cloud Foundation (VCF) environment to provide connectivity for a group of Virtual Machines (VMs). Which two actions must the administrator take when creating a VLAN-backed segment in NSX Networking? (Choose two.)",["Define the default gateway IP address.","Specify VLAN ID.","Connect segment to Tier-1 gateway.","Bind to segment profiles.","Specify VLAN transport zone."],"BE"],
+[27,"An administrator has been tasked with deploying a new instance of VMware Cloud Foundation (VCF) in a dark site. How should the administrator download VCF binaries prior to starting the installation?",["Use Broadcom Downloads","Use the VCF Installer","Use SDDC Manager","Use the VCF Download Tool"],"D"],
+[28,"A VMware Cloud Foundation (VCF) administrator is tasked to deploy a new vSAN Storage Cluster to an existing VCF instance. The VCF instance is deployed as a single workload domain. What must the administrator do to achieve this without deploying additional management components?",["Deploy an additional workload domain with a vSAN storage cluster within the existing VCF instance.","Deploy an additional VCF instance and workload domain with a vSAN storage cluster.","Deploy a second cluster as a vSAN storage cluster in the existing workload domain.","Deploy additional hosts as vSAN storage-only nodes within the existing cluster."],"C"],
+[29,"Which tool does an administrator use to collect and validate the initial inputs for the deployment of a VMware Cloud Foundation (VCF) fleet?",["SDDC Manager","Cloud Builder","VCF Operations","VCF Installer"],"D"],
+[30,"An administrator has been tasked with deploying a new VMware Cloud Foundation (VCF) environment and is preparing the physical hosts that will be used for the management domain. The administrator has completed the following tasks for all of the physical hosts:\n- The required version of ESXi has been installed.\n- Networking has been configured for the ESXi management interface.\n- DNS entries have been created for forward and reverse name resolution.\n- NTP has been configured and the time synchronized with a centralized time source.\n- VLAN 10 has been presented to the ESXi hosts on the physical network infrastructure for the VCF ESXi management network.\nA combination of which two additional tasks must the administrator complete before starting the bring-up of the management domain? (Choose two.)",["Configure a new shared NFS datastore on each ESXi host.","Upload the Cloud Builder appliance OVA file to the new shared NFS datastore.","Configure VLAN 10 on the VM network Port Group of the vSphere Standard Switch on each ESXi host.","Create a new vSphere Standard Switch for the VCF ESXi management network on each ESXi host.","Replace the SSL certificate with either a CA signed or self-signed certificate on each ESXi host."],"CE"],
+[31,"Which prerequisite task must be completed before deploying VMware Cloud Foundation (VCF) using VMware Cloud Builder?",["Ensure that all ESXi hosts are connected to a single vCenter Server.","Verify network configurations and DNS settings for all components.","Verify configurations on Virtual Distributed Switch on the ESXi hosts that will be used for the deployment.","Ensure HCX is configured for workload migration."],"B"],
+[32,"A cloud administrator recently deployed a new VI workload domain. As part of the initial VI domain creation, the administrator created a new SSO domain. However, they reconsidered and now want the domain to use the same SSO domain as the management domain. How can the VI domain be changed from a dedicated SSO domain to sharing the SSO domain with the management domain?",["From the SDDC Manager console, use the rsautil command to add the VI workload domain to the management domain SSO ring.","The vSphere SSO domain cannot be changed once it has been deployed and a new VI workload domain that is part of the Management SSO domain must be created, and workloads migrated.","From the VI Workload Domain vCenter Server instance, use the rsautil command to join the management domain SSO ring.","From the Management Domain vCenter Server instance, use the rsautil command to add the VI workload domain to the management domain SSO ring."],"B"],
+[33,"A VMware Cloud Foundation (VCF) administrator is preparing to create a new workload domain within an existing VCF instance. Which two of the following tasks must be completed before starting the workload domain deployment workflow? (Choose two.)",["Commission the new ESX hosts into the existing VCF instance from VCF Installer.","Commission the new ESX hosts into the existing VCF instance from the new workload domain vCenter.","Commission the new ESX hosts into the existing VCF instance from the management domain vCenter.","Pre-install a supported ESX version onto the server using a valid .ISO image.","Pre-install a supported ESX version onto the server with VCF Installer."],"CD"],
+[34,"An administrator is adding a new ESXi host to an existing vSphere cluster. When selecting the cluster, the administrator is unable to use the Cluster Quickstart workflow to add and configure the additional host. What could be the root cause of this issue?",["The administrator has previously dismissed the Cluster Quickstart workflow.","The administrator must manually add the host to the cluster before using the Cluster Quickstart workflow.","The administrator has not been assigned the required permissions to use the Cluster Quickstart workflow.","The administrator must enable the Cluster Quickstart workflow option in VMware vCenter."],"A"],
+[35,"An administrator is tasked with deploying a new VMware Cloud Foundation (VCF) instance. The management domain is designed to be created with three virtual distributed switches (VDS) configured as follows:\n• VDS1 - used for management and vMotion traffic\n• VDS2 - used for vSAN traffic\n• VDS3 - used for NSX Overlay traffic\nWhat action would the administrator take to deploy the designed configuration?",["A JSON file must be prepared with the defined configuration and used to run the bring-up process.","vSphere Distributed Switch Profile 2 must be selected in the VCF Deployment parameter workbook.","The design must be changed to ensure vSAN and NSX overlay traffic are on the same VDS.","The ESXi hosts have to be configured with twelve physical NICs to ensure redundancy."],"A"],
+[36,"An administrator is deploying a new VCF instance in an existing fleet. Which three components must be deployed? (Choose three.)",["vCenter","vSphere Supervisor","VCF Automation","NSX Manager","SDDC Manager","VCF Installer"],"ADE"],
+[37,"An administrator is planning to deploy a new VMware Cloud Foundation (VCF) instance with multiple workload domains. Which two statements are true about workload domains in VCF? (Choose two.)",["Each workload domain can have its own vCenter Server instance.","All workload domains must share the same vCenter Server instance.","Workload domains can be configured with different storage policies.","All workload domains must use the same storage policies.","Workload domains cannot be stretched across multiple sites."],"AC"],
+[38,"An administrator is planning to deploy a stretched cluster in a VMware Cloud Foundation (VCF) environment. Which two requirements must be met for a stretched cluster deployment? (Choose two.)",["All hosts must have the same CPU model.","All hosts must have the same amount of memory.","The sites must be connected with a round-trip latency of less than 5ms.","The sites must be connected with a round-trip latency of less than 10ms.","The sites must be in the same geographical location."],"BD"],
+[39,"An administrator is planning to deploy a new VMware Cloud Foundation (VCF) instance with multiple workload domains. Which two statements are true about vSphere clusters in VCF workload domains? (Choose two.)",["Each workload domain can have multiple vSphere clusters.","Each workload domain can have only one vSphere cluster.","vSphere clusters can be added to a workload domain after deployment.","vSphere clusters cannot be added to a workload domain after deployment.","All vSphere clusters in a workload domain must have the same number of hosts."],"AC"],
+[40,"An administrator is planning to deploy a new VMware Cloud Foundation (VCF) instance with multiple workload domains. Which two statements are true about storage in VCF workload domains? (Choose two.)",["Each workload domain can use different storage types.","All workload domains must use the same storage type.","Storage can be added to a workload domain after deployment.","Storage cannot be added to a workload domain after deployment.","All storage in a workload domain must be configured with the same policies."],"AC"],
+[41,"An administrator is tasked to converge an existing VMware vSphere environment to VMware Cloud Foundation (VCF). The following information has been provided to the administrator for this task: Three VMware vCenters in Enhanced Linked Mode. Five vSphere clusters per vCenter. Lifecycle Manager configured with baselines and images. Each VMware ESX host has 10 Gbps uplinks. All ESX hosts are configured with LACP. All clusters within a vCenter share a single vSphere Distributed Switch. Which two configurations need to be changed before the environment is converged? (Choose two.)",["All ESX hosts must have a minimum of 25 Gbps uplinks.","Enhanced Linked Mode needs to be deactivated.","Add an additional VMkernel interface per host for vMotion traffic.","Create a vSphere Standard Switch per host.","Lifecycle Manager needs to be configured with Images only."],"BE"],
+[42,"An administrator is deploying a new VCF instance in an existing fleet. Which three components must be deployed? (Choose three.)",["vCenter","vSphere Supervisor","VCF Automation","NSX Manager","SDDC Manager","VCF Installer"],"ADE"],
+[43,"A user is reporting intermittent login failures to VCF Operations, which is integrated with an external OIDC provider. The Security Administrator suspects a certificate trust issue. The administrator tails the vcf-id-broker.log file on the SDDC Manager appliance during a failed login attempt and captures the following error:\n\n- ID Broker Service Log -\n[2025-09-27 11:45:10] ERROR [https-exec-3] OIDC-Handshake-Error:\njavax.net.ssl.SSLHandshakeException: PKIX path building failed:\nsun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target\nat org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:785)\nCause: Failed to establish a trusted TLS connection to OIDC provider at https://idp.corp.com/.well-known/openid-configuration.\n\nBased on this log snippet, what is the definitive cause of the login failure?",["The VCF Identity Broker's trust store is missing the root or intermediate CA certificate for the OIDC provider's SSL certificate.","The OIDC provider's endpoint URL is incorrectly configured in the VCF Identity Broker.","The system time on the SDDC Manager appliance is out of sync with the OIDC provider.","The user's account does not have the correct group membership in the OIDC provider."],"A"],
+[44,"A VI Administrator is planning the upgrade of a large VMware Cloud Foundation environment with dozens of workload domains, each serving different business units with varying maintenance window requirements. To minimize risk, the administrator wants to upgrade the workload domains in controlled batches. The SDDC Manager provides the following options for managing the upgrade process:\n• Workload Domain Upgrade - Upgrade Method: (x) Schedule Upgrade ( ) Upgrade Now\n• Scheduling Options: Assign domains to Upgrade Groups (e.g., Group A, Group B, Group C); set a specific start time for each Upgrade Group; process domains within a group sequentially.\nHow should the administrator leverage these features to meet the business requirements? (Choose 2.)",["Set the start time for all Upgrade Groups to be identical to force parallel execution.","Group workload domains with similar maintenance windows and risk profiles into the same Upgrade Group.","Assign less critical workload domains (e.g., Development, Test) to the first Upgrade Group to act as a pilot.","Create a separate Upgrade Group for each individual workload domain.","Place all workload domains into a single Upgrade Group to ensure the fastest possible upgrade."],"BC"],
+[45,"An organization has two separate VCF instances, one for production (VCF 9.0) and one for disaster recovery (VCF 9.0). The DR site is a scaled-down version of production. An upgrade to VCF 9.0.1 has become available. The company has a strict policy that the DR site must always be upgraded and validated before the production site is touched. The VI Administrator is planning the end-to-end upgrade process across both instances. The process must be centrally managed and tracked.\n• Environment - Instance 1 (PROD): vcf-prod.corp.local (VCF 9.0); Instance 2 (DR): vcf-dr.corp.local (VCF 9.0); Central Management: fleet.corp.local\n• Upgrade Goal - Target Version: VCF 9.0.1; Sequence: DR instance first, then PROD instance.\nWhich combination of VCF components and procedures should the administrator use to execute and monitor this multi-instance upgrade strategy? (Select all that apply.)",["After the DR instance upgrade is complete and validated, log in to the SDDC Manager of the PROD instance and repeat the upgrade process.","Configure a VCF Stretched Cluster between the PROD and DR sites to automate the upgrade failover.","Log in to the SDDC Manager of the DR instance, run the precheck, and execute the upgrade for its management and workload domains.","Use the VCF Fleet Manager to view the current version and available update bundles for both the PROD and DR instances from a single interface.","Use VCF Automation to write a custom workflow that upgrades both instances simultaneously."],"ACD"],
+[46,"A catastrophic failure has occurred in the management domain, and the SDDC Manager VM has been corrupted and is unrecoverable. A VI Administrator has successfully deployed a new, clean SDDC Manager VM with the same version and network configuration. The administrator has access to the last successful backup file from the old SDDC Manager, located on an SFTP server. The file is named sddc-manager-backup-202509262200.tar.gz. Which steps must the administrator take to restore the configuration to the new SDDC Manager appliance? (Select all that apply.)",["Manually import the vCenter and NSX inventory into the new SDDC Manager using the API.","Use the vSphere Client to restore the old SDDC Manager VM from an image-level backup.","From the command line of the new SDDC Manager appliance, execute the restore script, pointing it to the location of the backup file.","Copy the backup file from the SFTP server to a directory on the new SDDC Manager appliance (e.g., /tmp).","Re-enter the VCF license keys in the new SDDC Manager UI before starting the restore process."],"CD"],
+[47,"To ensure the smoothest bring-up process and immediate compliance post-deployment, what is the best strategy?",["Use FQDNs in the Planning and Preparation Workbook for all components, ensure forward and reverse DNS records are created beforehand, and plan to replace the certificates as the first \"Day 2\" operation.","Use IP addresses instead of FQDNs in the workbook for the initial bring-up, then reconfigure with FQDNs and replace certificates later.","Generate all CSRs and have all certificates signed before starting the bring-up, and provide them as an input to the VCF Installer.","Perform the bring-up with the default self-signed certificates, and then immediately after, use the VCF Operations UI to run the certificate replacement workflow for all components."],"A"],
+[48,"Which feature of VMware Lifecycle Manager allows an administrator to manage the lifecycle of ESXi hosts by applying a consistent image across the hosts in a cluster?",["Host Profiles","Lifecycle Manager Images","Update Manager Baselines","vSphere Auto Deploy"],"B"],
+[49,"An administrator needs to perform lifecycle management for their VMware Cloud Foundation components, including upgrading the SDDC Manager. Which three steps should be followed to successfully upgrade VMware Cloud Foundation? (Choose three.)",["Backup all VMware Cloud Foundation components before starting the upgrade.","Disable DRS and HA on all clusters before initiating the upgrade.","Manually download the update bundles with a secure browser from the VMware website.","Perform a pre-check to ensure that all components are compatible with the new version.","Use the SDDC Manager UI to initiate the upgrade process."],"ADE"],
+[50,"A security team informed an administrator that a VMware vCenter root password was compromised. As a precaution, the password was changed directly in vCenter. What should an administrator do to regain management capability of this vCenter by VMware Cloud Foundation (VCF) Operations?",["Use the Rotate password function in VCF Operations.","Enter the new root password using the Reset password function in VCF Operations.","Enter the new root password using the Remediate password function in VCF Operations.","Enter the new root password using the Update password function in VCF Operations."],"C"],
+[51,"An administrator is tasked to upgrade a VMware Cloud Foundation (VCF) environment from 5.2 to 9.0. During the preparation, the administrator can only see the SDDC Manager 9.0 bundle available to apply. Why are there no other bundles available?",["The ASYNC tool must be used to download all required upgrade bundles.","A proxy server was used to download bundles.","An offline repository was used for the upgrade bundles.","SDDC Manager must be upgraded first."],"D"],
+[52,"An administrator needs to scale an NSX Edge cluster by adding additional Edge nodes. Which three steps must be taken before scaling an Edge cluster from SDDC Manager? (Choose three.)",["Assign a unique management IP for each Edge node.","Assign two Tunnel Endpoint (TEP) addresses for each Edge node.","Add an additional NSX VDS uplink for each Edge node being added.","Verify DNS records have been added for each new Edge node.","Place the Edge cluster in maintenance mode prior to expanding."],"ABD"],
+[53,"An administrator has deployed a new VMware Cloud Foundation (VCF) fleet. The fleet is currently running in evaluation mode. Which three steps must the administrator complete to license the fleet? (Choose three.)",["Add the license file from the VCF Business Services console to VCF Operations.","Register the VCF Operations instance with the VCF Business Services console.","Assign licenses to vCenter instances and NSX Manager from VCF Operations.","Generate license keys in the VCF Business Service console for every component.","Add license keys from the VCF Business Service console to VCF Operations.","Assign licenses to vCenter instances from VCF Operations."],"ABF"],
+[54,"What is the required update interval for VMware Cloud Foundation (VCF) licenses in connected mode to maintain the entitlement?",["365 days","90 days","270 days","180 days"],"D"],
+[55,"After deploying the VMware Cloud Foundation (VCF) management domain, an administrator needs to configure file-based backup for the components within the domain. Which three steps are involved in configuring the backup of VCF management components? (Choose three.)",["Configure an external SFTP server within SDDC Manager.","Create a backup schedule for NSX within SDDC Manager.","Install a third-party backup solution on each ESXi host.","Create a backup schedule on the SDDC Manager to automate taking regular backups.","Create a backup schedule for vCenter Server."],"ADE"],
+[56,"An administrator has a requirement to share the contents of a Content Library across multiple vCenter instances. What steps should the administrator perform to meet this requirement?",["Create a Subscribed content library on a single vCenter instance and perform a synchronization","Create a Subscribed content library on each vCenter instance and enable publishing","Create a local content library on each vCenter instance and perform a synchronization","Create a Local content library on a single vCenter instance and enable publishing"],"D"],
+[57,"An administrator is planning to upgrade a VMware Cloud Foundation (VCF) environment to version 9.0. Which two statements are true about the upgrade process? (Choose two.)",["The upgrade must be performed using the SDDC Manager.","The upgrade can be performed directly from the vCenter Server.","All components in the VCF environment must be upgraded simultaneously.","Components in the VCF environment can be upgraded in stages.","The upgrade requires internet connectivity for all components."],"AD"],
+[58,"An administrator is configuring backup for a VMware Cloud Foundation (VCF) environment. Which two backup methods are supported for VCF components? (Choose two.)",["File-based backup to an SFTP server","Snapshot-based backup to a local datastore","Backup to a third-party backup solution","Backup to a public cloud storage service","Tape-based backup"],"AC"],
+[59,"An administrator needs to create a custom role in vCenter Server that is part of VMware Cloud Foundation environment to grant specific privileges to a group of users. Which two actions should be taken to create this custom role? (Choose two.)",["Choose the privileges required for the custom role.","Navigate to the Roles section in the vSphere Client.","Apply the custom role to the root of the vCenter Server inventory.","Assign permissions to the custom role before adding privileges.","Clone an existing role in SDDC Manager to create the custom role."],"AB"],
+[60,"A Platform Operator is investigating a failed task in SDDC Manager and needs to collect a comprehensive set of logs from all management components for further analysis. The operator decides to use the Supportability and Serviceability (SoS) tool. In the SDDC Manager UI, the operator navigates to the SoS tool and sees the following options:\n• SoS Log Bundle Generation - Select Components: [X] SDDC Manager [X] vCenter Server [X] NSX Manager [ ] Specific ESXi Hosts\n• Select Log Type: ( ) All Logs (X) Health Logs ( ) API Logs\nAfter initiating the log bundle creation, where will the resulting compressed log file be located?",["Within the SDDC Manager appliance's file system, accessible via the UI or SSH.","Automatically uploaded to a VMware support repository.","In a temporary directory on the vCenter Server Appliance.","On the vSAN datastore of the management domain."],"A"],
+[61,"Which tool is most appropriate for analyzing detailed network performance metrics in a vSphere environment?",["vSphere CLI","vSphere Client","VSAN Health Service","Aria Operations"],"D"],
+[62,"What is the primary use case for Aria Operations within the VMware Aria Suite?",["To manage and analyze log data from various sources","To enable network virtualization and security.","To automate workload deployments across multiple cloud environments.","To provide comprehensive monitoring, analytics, and performance management of the cloud infrastructure."],"D"],
+[63,"An administrator has been tasked with creating a real-time view of key performance indicators for their VMware Cloud Foundation private cloud and an automated monthly report that shows the capacity consumed by each development team who use the environment. Which VCF component should the administrator configure to complete their objectives?",["VMware Aria Operations for Networks","VMware Aria Operations for Applications","VMware Aria Operations for Logs","VMware Aria Operations"],"D"],
+[64,"During a routine check, an administrator observes that several VMs are reporting high memory usage in VMware Aria Operations. They need to verify if the high memory usage is due to memory contention. What actions should be taken in VMware Aria Operations to verify this?",["Review the CPU ready time","Look at the network throughput","Check the memory usage and ballooning metrics.","Analyze the storage I/O performance."],"C"],
+[65,"An administrator is tasked to obtain an overview of all VMware vSAN and non-vSAN datastores within a VMware Cloud Foundation (VCF) environment using VCF Operations. Where can the administrator access the required information?",["Data Protection & Recovery","VCF Health","Diagnostic Findings","Storage Overview"],"D"],
+[66,"An administrator has been tasked with creating a custom alert for an object in VMware Cloud Foundation (VCF) Operations. When creating the alert, the administrator completes the following:\n• A new symptom definition: Read Latency (ms) is higher than 1 ms.\n• A new alert definition: alert is triggered as soon as the latency is higher than the 1 ms defined in the symptom definition.\n• Select Virtual Machine (VM) as the Object type.\nWhat additional step must the administrator take to complete the stated objective and ensure the alert is triggered?",["Create an instance of the Rest Notification Plugin.","Enable the alert in an Active Policy.","Create a new Payload Template.","Create and enable a super metric for read latency in the Active Policy."],"B"],
+[67,"Which three tasks must an administrator complete to enable Audit Events in VCF Operations? (Choose three.)",["Configure VCF Operations Content Pack in VCF Operations for Logs.","Enable Audit Events in VCF Operations for Logs.","Enable Audit Events in VCF Operations.","Configure vCenter server instances in VCF Operations for Logs.","Install VCF Operations for Logs.","Configure VCF Operations for Logs Integration in VCF Operations."],"DEF"],
+[68,"An administrator is tasked with deploying a new VMware Cloud Foundation (VCF) fleet consisting of two VCF instances. Which two components would the administrator need to install after initial deployment to have a full-stack VCF monitoring solution? (Choose two.)",["VCF Operations","VCF Operations management pack builder","VCF Operations fleet management","VCF Operations for networks","VCF Operations for logs"],"DE"],
+[69,"What is a valid use case for VMware Cloud Foundation (VCF) Operations for networks?",["Generating network reports.","Configuring network automation jobs.","Performing Crown Jewel Analysis.","Providing logs from NSX components."],"C"],
+[70,"An administrator has been tasked with ensuring the network team can fully utilize the Network Operations feature in VMware Cloud Foundation (VCF). What VCF component must the administrator ensure is installed and configured to support this requirement?",["VCF Operations for networks","VCF Operations collector","vDefend firewall","NSX networking"],"A"],
+[71,"An administrator has been tasked with creating an alert in VMware Cloud Foundation (VCF) Operations with the following settings:\n- Wait cycle: 2\n- Cancel cycle: 2\nAssuming the alert is not resolved, how much time elapses by default between the symptom triggering and the alert automatically cancelling itself?",["40 minutes","10 minutes","20 minutes","4 minutes"],"B"],
+[72,"After a migration to VMware Cloud Foundation (VCF) 9.0, an administrator has been tasked to import only logging data newer than 90 days from Aria Operations for Logs 8.18 into VCF Operations for Logs. If VCF Operations for Logs has enough space available, what is the correct way to achieve this?",["Initiate the transfer from the control panel in VCF.","Import logs from an NFS archive used for Aria Operations for Logs.","Configure log forwarding in Aria Operations for Logs.","Initiate the transfer from the Aria Operations for Logs."],"A"],
+[73,"An administrator of a VMware Cloud Foundation (VCF) fleet is tasked to delegate the resource management of a group of Virtual Machines (VMs) to another department. The following information is provided:\n• VMs should power on only if resources are available.\n• The VMs are within development and production environment.\n• The production VMs require guaranteed levels of resources.\n• The VMs support a three-tier application within each environment.\n• Each tier of the application has varying levels of demand.\nWhat VCF feature should the administrator use to manage these VMs?",["vSphere Resource Pools","VCF Operations","vSphere Availability","vSphere Dynamic Resource Scheduling"],"A"],
+[74,"An architect is designing a private cloud infrastructure for two departments (HR and Finance) based on VMware Cloud Foundation (VCF) and has been given the following requirements: HR and Finance superusers require access to VCF Operations. VCF Operations access, monitoring, and logging information must not be shared across departments. Which design decision would meet the requirement?",["Deploy two VCF Fleet instances within the private cloud, one for HR and one for Finance.","Configure two tenant instances within VCF Operations, one for HR and one for Finance.","Deploy two VCF Operations instances within a VCF Fleet, one for HR and one for Finance.","Configure two sets of scopes and index partitions within VCF Operations, one for HR and one for Finance."],"C"],
+[75,"An administrator has been tasked with showing the average health of all virtual machines (VMs) in a VMware Cloud Foundation (VCF) fleet. The following information has been provided:\n- All clusters are connected to the same VCF Operations instance.\n- The Virtual Machines in scope are located across different clusters in the same VCF instance.\nWhat should the administrator create to meet the stated objective?",["A dashboard","A super metric","A symptom","An alert"],"B"],
+[76,"An administrator wants to implement a solution that will centrally manage and distribute Virtual Machine (VM) templates, ISO images, and other files across multiple physical locations and VMware Cloud Foundation (VCF) instances. Which solution should the administrator implement?",["vSAN Storage Cluster","Shared VMFS datastore","Content Library","Network File Copy"],"C"],
+[77,"An administrator is tasked with creating a custom dashboard for the security team. The team has the following requirements:\n• Monitor the CPU, memory, and disk usage across all Virtual Machines (VMs) in a workload domain.\n• Export the data to CSV.\nWhich custom view in VMware Cloud Foundation (VCF) Operations meets these requirements?",["List View","Object Relationship View","Scoreboard View","Trend View"],"A"],
+[78,"An administrator is using VMware Aria Automation to automate the provisioning of virtual machines in their VMware Cloud Foundation environment. They notice that the automation workflows are failing frequently and want to troubleshoot the issue. What step should the administrator take in VMware Aria Operations for Logs to diagnose the cause of the automation workflow failures?",["Review the Alert Definitions to ensure alerts for workflow failures are configured.","Check the Audit Logs to see if there are any unauthorized access attempts.","Use the Interactive Analytics feature to search for error messages related to the workflows.","Access the Dashboard to get an overview of system health and performance metrics."],"C"],
+[79,"An administrator is enabling VMware's Virtual Machine Encryption for an existing VMware Cloud Foundation (VCF) Workload Domain in order to meet their organization's compliance regulations. Which three steps should the administrator take to complete this task? (Choose three.)",["Configure a Key Management Server (KMS) and add it to the vCenter.","Enable SSH on the ESXi hosts to manage encryption keys.","Create an encryption policy in vCenter.","Apply the encryption policy to the ESXi hosts.","Apply the encryption policy to the existing VMs.","Enable the encryption feature on the ESXi hosts."],"ACE"],
+[80,"An organization has a mix of internally developed, commercially packaged and open-source applications within their VMware Cloud Foundation (VCF) environment. Management has requested a plan to monitor these applications in a simple, consolidated manner. What two VCF solutions could be implemented to satisfy this request? (Choose two.)",["VCF Operations Service Discovery","VCF Operations for Applications","VCF Operations Application Discovery","VCF Operations for Logs","VCF Operations for Logs Content Packs"],"BD"],
+[81,"An administrator has been tasked with providing audit information from VMware Cloud Foundation (VCF) such as logins and configuration changes in VCF Operations. What must be configured by the administrator to provide the required information?",["Configure Audit logs for every VCF instance.","Enable Event logs in every vCenter server.","Enable Audit Events.","Integrate VCF Operations for Logs."],"C"],
+[82,"An administrator is tasked to monitor configuration drifts of vSphere clusters in a VMware Cloud Foundation (VCF) deployment. What three steps need to be completed to achieve this goal? (Choose three.)",["vCenter version must be 9.0 or later.","Create a Schedule Drift Detection in VCF Operations.","Configure vSphere Configuration Profiles for every cluster.","vCenter version must be 8.0 U3 or later.","Create a config template in VCF Operations.","Assign the config template to a Policy.","vCenter must be configured with a VCF Operations collector."],"CEF"],
+[83,"Which log files or logging methods can help diagnose ESXi host and VM issues effectively?",["hostd.log on each ESXi host","vpxd.log on the vCenter Server","Putting logs on ephemeral port bindings","Forwarding to vRealize Log Insight"],"ABD"],
+[84,"An administrator is tasked to upgrade an existing VMware vSphere 8 only environment to VMware Cloud Foundation (VCF) 9.0. Which three components must be deployed as part of the upgrade to VCF 9.0? (Choose three.)",["VCF Operations for logs","VCF Operations for network","VCF Operations","VCF Operations fleet management","VCF Identity Broker","VCF Operations collector"],"CDF"],
+[85,"An administrator is responsible for managing a VMware Cloud Foundation (VCF) solution. A vSAN Express Storage Architecture (ESA) cluster currently runs workloads using a storage policy configured with RAID-6. The administrator has been tasked with enabling auto-policy management in vSAN ESA. Given the scenario, what is the minimum number of hosts required for running workloads with RAID-6?",["6","4","8","2"],"A"],
+[86,"An administrator is tasked to identify known problems and security vulnerabilities that are relevant to the VMware Cloud Foundation (VCF) environment. What can be used to identify these issues?",["Use the VMware Security Advisory website.","Use VCF Operations Fleet Management.","Use Diagnostics in VCF Operations.","Use VCF Health in VCF Operations."],"C"],
+[87,"An administrator is troubleshooting network connectivity issues between virtual machines in different segments in a VMware Cloud Foundation (VCF) environment. Which two components should the administrator check to identify the root cause? (Choose two.)",["NSX Manager","vCenter Server","Distributed Firewall rules","vSphere Distributed Switch","Physical network switches"],"AC"],
+[88,"An administrator is troubleshooting performance issues in a VMware Cloud Foundation (VCF) environment. Which two tools can be used to identify performance bottlenecks? (Choose two.)",["VCF Operations","VCF Operations for Logs","vSphere Performance Charts","vSphere Health Service","vSphere Update Manager"],"AC"],
+[89,"An administrator has deployed a VMware Cloud Foundation (VCF) environment and needs to monitor the health of the environment. Which three components can be monitored using VCF Health in VCF Operations? (Choose three.)",["VCF Operations","ESX hosts","vCenter Server","VCF Operations Fleet Management","VCF Operations for Logs","NSX"],"BCF"],
+[90,"An organization wants to enable Service and Application Discovery across their VMware Cloud Foundation (VCF) fleet. Which optional VMware Cloud Foundation (VCF) solution must the administrator enable or deploy to facilitate this capability?",["vSphere Supervisor","VCF Operations for Logs","VCF Operations Collector","VCF Operations for Networks"],"D"],
+[91,"An administrator needs to scale out the VMware Cloud Foundation (VCF) Automation node from a small to a medium form factor. The environment is currently deployed using the Simple VCF Automation Model. Which action should the administrator take to achieve this?",["Deploy a separate VCF Automation instance in the environment.","Redeploy the VCF Automation node as a single medium form factor using the VCF Operations Console.","Scale up the VCF Automation node to medium form factor using the VCF Operations Console.","Scale out the VCF Automation deployment to a High Availability model with medium form factor."],"D"],
+[92,"An organization is looking to streamline its IT service delivery by automating the deployment of applications and infrastructure across its hybrid cloud environment. Which VMware Aria Suite component should they use?",["Aria Operations for Networks","Aria Operations","Aria Operations for Logs","Aria Automation"],"D"],
+[93,"A company plans to enhance its DevOps practices by implementing Kubernetes as part of VMware Cloud Foundation environment. Which three steps should an administrator complete to achieve this integration? (Choose three.)",["Deploy HCX to migrate existing VMs to Kubernetes.","Configure Aria Automation to automate the deployment of Kubernetes clusters.","Deploy NSX to manage the networking for Kubernetes clusters.","Configure vSAN to provide storage for Kubernetes workloads.","Enable IaaS Control Plane on existing vSphere clusters."],"BCD"],
+[94,"Which vSphere component is essential for providing persistent storage to Kubernetes workloads deployed on IaaS Control Plane?",["Container Image Virtual Disks","Control Plane Storage Policy","Pod Service","VSAN"],"C"],
+[95,"What is the primary benefit of enabling Workload Management on a vSphere Cluster?",["It integrates vSphere with third-party cloud providers.","It enhances the security of the vSphere environment.","It allows the deployment of traditional VMs with enhanced performance.","It enables the use of Kubernetes for container orchestration on the vSphere platform."],"D"],
+[96,"Which VMware Cloud Foundation (VCF) Automation component provides a self-service catalog in the VM Apps tenant?",["VCF Service Broker","VCF Config","VCF Assembler","VCF Operations Orchestrator"],"A"],
+[97,"An administrator is responsible for managing a VMware Cloud Foundation (VCF) Automation organization within a VCF instance. The administrator has been tasked with updating a VMware NSX VPC by editing the NSX Connectivity profile for an NSX Project. The current profile was generated automatically when the NSX VPC was created. What is the impact of the administrator making this change to the NSX VPC?",["All NSX VPCs associated with the VCF Automation organization will be updated with the new VPC connectivity profile.","All NSX VPCs that use the default VPC connectivity profile will be updated with the new VPC connectivity profile.","Only the selected NSX VPC will be updated with the new VPC connectivity profile.","Only the NSX VPCs within the corresponding NSX Project will be updated with the new VPC connectivity profile."],"C"],
+[98,"An administrator is responsible for managing a VMware Cloud Foundation (VCF) fleet. The administrator has been tasked with creating a solution that allows Kubernetes development teams to complete the self-service creation of Active Directory (AD) accounts with the following requirements:\n• Only users within the Development tenant should be able to create user accounts.\n• Users must be able to create and destroy user accounts in the development AD only.\nThe administrator has already deployed a dedicated VCF Operations orchestrator for the Development tenant. What four additional tasks must the administrator complete to meet the stated objective? (Choose four.)",["Configure the VCF Operations orchestrator integration to utilize the embedded VCF Operations orchestrator.","Configure the VCF Operations orchestrator Active Directory plugin to connect to the production Active Directory.","Configure the VCF Operations orchestrator integration to connect to the dedicated VCF Operations orchestrator.","Publish the Active Directory User creation workflow to the self-service catalog in VCF Automation through the Content Hub.","Create a Custom Resource object and select the appropriate VCF Operations orchestrator workflows for object creation and destruction.","Publish the Active Directory User creation action to the self-service catalog in VCF Automation through the Content Hub.","Configure the VCF Operations orchestrator Active Directory plugin to connect to the development Active Directory."],"CDEG"],
+[99,"An administrator is responsible for managing a VMware Cloud Foundation (VCF)-based private cloud. The private cloud consists of a single tenant with two projects: Development and Production. The administrator has been tasked with ensuring that, when users deploy new VMware Supervisor-based resources within the private cloud, they meet the following criteria:\n• By default, all Kubernetes clusters must tolerate a single control plane node failure.\n• Only Kubernetes cluster resources will be deployed within the production project.\n• In the development project, resources must be minimized.\nWhich three actions should the administrator take to meet the objective? (Choose three.)",["Create a new IaaS Resource Policy for the production project using the Enforce single-control-node Kubernetes cluster template.","Create a new IaaS Resource Policy for the production project using the Disallow VM resource template.","Create a new IaaS Resource Policy for the organization using the Enforce multi-control-node Kubernetes cluster template.","Create a new IaaS Resource Policy for the organization using the Disallow VM resource template.","Create a new IaaS Resource Policy for the development project using the Enforce single-control-node Kubernetes cluster template.","Create a new IaaS Resource Policy for the development project using the Enforce multi-control-node Kubernetes cluster template."],"BCE"],
+[100,"An administrator is tasked to configure network connectivity to the organization's corporate network for their container workloads to be deployed on VMware Kubernetes Service (VKS) clusters backed by VMware NSX networking on a new VMware Cloud Foundation (VCF) deployment. Which gateway connectivity type should the administrator deploy?",["Round-robin Connectivity","Centralized Connectivity","Physical Connectivity","Distributed Connectivity"],"B"],
+[101,"An administrator is responsible for the management of a VMware Cloud Foundation (VCF)-based private cloud. The environment is configured in the following ways:\n• A single Organization for VM Applications with 50 application development projects.\n• The relevant information for the configuration of the FitnessTrackerApp project is as follows:\n   ◦ Project Administrators: FTA_Admins (Group)\n   ◦ Project Members: FTA_Developers (Group), FTA_LeadDevelopers (Group)\n   ◦ Provisioning Zone(s): vcf-wld-01\nThe administrator has been tasked with ensuring that the newly created catalog item (Mobile Application Backend) is initially only visible to the Lead Developers of the FitnessTrackerApp project.\nThe administrator has already completed the following tasks:\n1. Logged into VCF Automation.\n2. Updated the Content Source to include the Mobile Application Backend blueprint.\nWhich four additional steps must the administrator take to complete the objective? (Choose four.)",["Add the FTA_LeadDevelopers Group to the new policy.","Create a new Deployment Limit Policy.","Configure the Scope of the new policy to be Project and select the FitnessTrackerApp project.","Add the FTA_Developers Group to the policy.","Add the Mobile Application Backend catalog item to the new policy.","Create a new Content Sharing Policy.","Configure the Scope of the new policy to be Organization."],"ACEF"],
+[102,"An administrator is responsible for managing a VMware Cloud Foundation (VCF)-based private cloud. The private cloud consists of a single organization with two projects, appdev and production. The administrator has been tasked with ensuring that the following are standardized across all existing and new blueprints within the production project:\n• Inputs: size, os, location\n• Constants: salt master id\nWhich three actions should the administrator take to meet the objective? (Choose three.)",["Update all existing blueprints within the production project with the new Property Group(s).","Create a new Property Group containing all required properties for the production project.","Update all blueprints within the organization to use the same locally configured inputs.","Create a new Property Group containing all input properties for the production project.","Update all existing blueprints within the appdev project with the new Property Group(s).","Create a new Property Group containing all constant properties for the production project."],"ADF"],
+[103,"What prerequisite must an administrator complete in VMware Cloud Foundation (VCF) to be able to configure Provider Networking in VCF Automation?",["Create a T0 Gateway in the Organization.","Create a VDS in vCenter.","Create a T0 Gateway in NSX Manager.","Create a VDS in Provider Management."],"C"],
+[104,"Which two of the following are use cases for VMware Cloud Foundation (VCF) Automation? (Choose two.)",["Provide application dependency mapping.","Implement alerting based on resource utilization.","Implement VMware Cloud Foundation Virtual Private Cloud (VPC).","Deploy VMware Private AI Foundation with Nvidia Workloads.","Provide a Self-Service Catalog."],"CE"],
+[105,"A customer would like to deploy Kubernetes-based workloads to a newly provisioned VMware Cloud Foundation (VCF) workload domain. Which two prerequisites must be completed before an administrator can complete the creation of an Organization for All Applications in VCF Automation? (Choose two.)",["The vSphere Supervisor must be activated within the VCF Management workload domain.","The VMware Kubernetes Service (VKS) must be activated within the VCF Management workload domain.","The vSphere Supervisor must be activated within the VCF workload domain.","The VCF workload domain must be configured for VMware NSX Federation.","A Region must be configured within the VCF Automation Provider Management Portal."],"CE"],
+[106,"An administrator is responsible for the management of a VMware Cloud Foundation (VCF) environment that consists of two VCF Automation tenants, Production and Development. The administrator has been tasked with the following:\n• Configure a new Project within the Development tenant to support the creation of a new virtual machine-based application.\n• Ensure that, as the development team onboards new members, the ongoing management overhead of the project membership is minimized.\nWhich four of the following steps should the administrator take to meet the objective? (Choose four.)",["Create a new Project.","Log in to the Development tenant as an Organization Administrator.","Assign both Project Administrators and Project Members to the Project using Active Directory Groups.","Log in to the Development tenant as a Project Administrator.","Assign both Project Administrators and Project Members to the Project using Active Directory Users.","Assign at least one Namespace to the Project.","Assign at least one Cloud Zone to the Project."],"ABCG"],
+[107,"An administrator is tasked to create different pricing information in a new VMware Cloud Foundation (VCF) fleet. The following requirements must be met:\n• Pricing for CPU, memory and storage should be the same across all clusters.\n• Virtual machine (VM) setup charges should only be set for VMs in the SAP HANA cluster.\n• All other settings should be in a default setting.\n• Name the new policy for all clusters \"Resources.\"\nWhich three settings must an administrator configure to satisfy the requirements? (Choose three.)",["Create a new policy \"Resources\" under \"Base Settings\" and define the cost for CPU, memory and storage.","Set the \"Resources\" policy as default.","Set the \"Default Policy\" as default.","Create a new policy under \"Resources\" and define the cost for VM setup charges for the SAP HANA cluster.","Create a new policy under \"Default Policy\" and define the cost for VM setup charges for the SAP HANA cluster.","Create a new policy under \"Base Settings\" and define the cost for VM setup charges for the SAP HANA cluster."],"ABD"],
+[108,"An administrator has been tasked with ensuring that all new Kubernetes deployments within VMware Cloud Foundation (VCF) Automation are automatically registered with an external configuration management database (CMDB). The CMDB is accessible via API through the corporate network. Which two VCF Automation components should the administrator use to satisfy the requirement? (Choose two.)",["Pipelines","VCF Operations orchestrator","Service Broker","Event Subscriptions","Action-based Extensibility"],"BD"],
+[109,"Which component is used to provision Kubernetes workload clusters?",["Carvel","Cluster API","cert-manager","Harbor"],"B"],
+[110,"Which statement describes Harbor?",["Harbor is an open source registry that secures artifacts with policies and RBAC, scans images for vulnerabilities, and signs images as trusted.","Harbor, formerly known as Bitnami, is an image catalog for downloading verified open-source packages.","Harbor is an image scanner used to verify that images are free from vulnerabilities and patches.","Harbor requires all images to be pulled from GitHub for validation."],"A"],
+[111,"Spring puts each bean instance in a scope. What is the default scope? (Choose the best answer.)",["prototype","singleton","request","session"],"B"],
+[112,"An administrator has deployed a new VI Workload Domain and must deploy a Kubernetes cluster on the vSphere Supervisor. Which three steps should be followed to successfully deploy the Kubernetes cluster? (Choose three.)",["Configure a vSphere Namespace and assign resource quotas.","Deploy a vSphere Pod Service.","Create a new VM template for the Kubernetes nodes.","Deploy an NSX Edge Cluster.","Enable Workload Management on the vSphere Cluster within SDDC Manager."],"ADE"],
+[113,"An administrator is configuring VMware Cloud Foundation (VCF) Automation for a multi-tenant environment. Which two statements are true about VCF Automation tenants? (Choose two.)",["Each tenant can have its own projects and users.","All tenants share the same projects and users.","Tenants can be configured with different resource quotas.","All tenants must use the same resource quotas.","Tenants cannot be configured with different network policies."],"AC"],
+[114,"An administrator is configuring VMware Cloud Foundation (VCF) Automation for self-service provisioning. Which two components are required for self-service provisioning in VCF Automation? (Choose two.)",["Service Broker","Content Library","vRealize Orchestrator","vRealize Log Insight","vRealize Operations"],"AB"],
+[115,"An administrator is configuring network policies in a VMware Cloud Foundation (VCF) Automation environment. Which two types of network policies can be configured in VCF Automation? (Choose two.)",["Security policies","Load balancing policies","Network segmentation policies","Quality of Service policies","Routing policies"],"AC"],
+[116,"An administrator is responsible for the management of a VMware Cloud Foundation (VCF) environment and has been tasked with creating a new Organization in VCF Automation. The customer previously upgraded from VCF 5.2 and this is the first new Organization since their upgrade. The following requirements have been provided for the additional Organization:\n• Onboard existing Virtual Machines (VM) for management through VCF Automation.\n• Use third-party integrations, including Tanzu Salt and Active Directory.\n• Deploy to Native Public Cloud (NPC) endpoints.\nWhat action should the administrator take to complete the objective?",["Create the new Organization for VM Applications using the VCF Automation API.","Create the new Organization for All Applications within the VCF Automation Provider Management Portal.","Create the new Organization for All Applications using the VCF Operations Fleet Management API."],"B"]
+];
+
+const L = "ABCDEFGH";
+const KEY = "vcf-2v0-17-25-quiz-v1";
+const $ = s => document.querySelector(s);
+let S = { order:[], cur:0, ans:{}, checked:{}, mode:"practice", shuffle:false, finished:false, filter:"all" };
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){
+  try{
+    const r = localStorage.getItem(KEY);
+    if(r){ const o = JSON.parse(r); if(o && Array.isArray(o.order) && o.order.length===DATA.length){ S = o; if(!S.filter) S.filter="all"; return; } }
+  }catch(e){}
+  fresh();
+}
+function fresh(){
+  const shuffle = $("#shuf") ? $("#shuf").checked : false;
+  const mode = document.querySelector('input[name=mode]:checked')?.value || "practice";
+  let order = DATA.map((_,i)=>i);
+  if(shuffle){ for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; } }
+  S = { order, cur:0, ans:{}, checked:{}, mode, shuffle, finished:false, filter:(S&&S.filter)||"all" };
+}
+const nOf = d => d[3].length;
+const match = d => S.filter==="all" || String(nOf(d))===S.filter;
+const vis = () => S.order.map((di,pos)=>pos).filter(pos=>match(DATA[S.order[pos]]));
+const q = () => DATA[S.order[S.cur]];
+function ensureCur(){ const v=vis(); if(v.length && !v.includes(S.cur)) S.cur=v[0]; }
+function renderFilter(){
+  const defs=[["all","Tất cả"],["1","1 đáp án"],["2","2 đáp án"],["3","3 đáp án"],["4","4 đáp án"]];
+  const box=$("#flt"); box.innerHTML="";
+  defs.forEach(([k,lab])=>{
+    const n = k==="all" ? S.order.length : S.order.filter(i=>String(nOf(DATA[i]))===k).length;
+    const b=document.createElement("button");
+    b.className="chip"+(S.filter===k?" on":""); b.innerHTML=lab+"<small>("+n+")</small>";
+    b.onclick=()=>{ S.filter=k; S.finished=false; ensureCur(); save(); render(); window.scrollTo({top:0}); };
+    box.appendChild(b);
+  });
+}
+const isMulti = d => d[3].length > 1;
+const sameSet = (a,b) => a.length===b.length && a.every(x=>b.includes(x));
+const isRight = d => sameSet(S.ans[d[0]]||[], d[3].split(""));
+const countHint = d => { const m = d[1].match(/\(Choose (\w+)/i); if(!m) return "Chọn tất cả đáp án đúng"; return "Chọn " + d[3].length + " đáp án"; };
+
+function renderNav(){
+  const nav = $("#nav"); nav.innerHTML = "";
+  vis().forEach(pos=>{
+    const d = DATA[S.order[pos]], b = document.createElement("button");
+    b.textContent = d[0]; b.title = "Câu " + d[0] + " · " + nOf(d) + " đáp án";
+    let c = "";
+    if(S.ans[d[0]]?.length) c = "done";
+    if(S.mode==="practice" && S.checked[d[0]]) c = isRight(d) ? "ok" : "bad";
+    if(S.finished) c = (S.ans[d[0]]?.length && isRight(d)) ? "ok" : "bad";
+    if(pos===S.cur && !S.finished) c += " cur";
+    if(nOf(d)>1) c += " m";
+    b.className = c; b.onclick = () => { S.finished=false; S.cur=pos; save(); render(); };
+    nav.appendChild(b);
+  });
+}
+function renderStat(){
+  const pool = S.order.filter(i=>match(DATA[i]));
+  const answered = pool.filter(i=>S.ans[DATA[i][0]]?.length).length;
+  $("#pb").style.width = (pool.length?answered/pool.length*100:0)+"%";
+  let t = "Đã làm " + answered + "/" + pool.length;
+  if(S.mode==="practice"){
+    const chk = pool.filter(i=>S.checked[DATA[i][0]]);
+    const ok = chk.filter(i=>isRight(DATA[i])).length;
+    if(chk.length) t += " · Đúng " + ok + "/" + chk.length;
+  }
+  $("#stat").textContent = t;
+}
+
+function render(){
+  ensureCur(); renderFilter(); renderNav(); renderStat();
+  if(S.finished) return renderResult();
+  const V = vis();
+  if(!V.length){ $("#view").innerHTML='<div class="card"><p class="empty">Không có câu nào thuộc loại này.</p></div>'; return; }
+  const vi = V.indexOf(S.cur);
+  const d = q(), id = d[0], multi = isMulti(d);
+  const revealed = S.mode==="practice" && S.checked[id];
+  const sel = S.ans[id] || [], right = d[3].split("");
+  const v = $("#view");
+  let h = '<div class="card"><div class="qmeta"><span class="tag">Câu ' + id + '</span><span>' + (vi+1) + ' / ' + V.length + '</span>' +
+          (multi ? '<span class="tag nm">' + countHint(d) + '</span>' : '<span class="tag n1">Chọn 1 đáp án</span>') + '</div>';
+  h += '<p class="qtext">' + esc(d[1]) + '</p>';
+  d[2].forEach((t,i)=>{
+    const k = L[i]; let c = "choice" + (multi?" multi":"");
+    if(revealed){ c += " locked"; if(right.includes(k)) c += " right"; else if(sel.includes(k)) c += " wrong"; }
+    else if(sel.includes(k)) c += " sel";
+    h += '<button class="'+c+'" data-k="'+k+'"' + (revealed?' disabled':'') + '><span class="k">'+k+'</span><span>'+esc(t)+'</span></button>';
+  });
+  if(revealed){
+    const ok = isRight(d);
+    h += '<div class="feedback '+(ok?'ok':'bad')+'">' + (ok ? 'Chính xác.' : 'Chưa đúng. Đáp án đúng: <b>' + right.join(", ") + '</b>') + '</div>';
+    if(FIXED.has(id)) h += '<div class="fixed">Đáp án câu này đã được cập nhật theo ghi chú sửa trong file PDF.</div>';
+  }
+  h += '<div class="ctrl"><button class="btn" id="prev"'+(vi===0?' disabled':'')+'>Câu trước</button>';
+  if(S.mode==="practice" && multi && !revealed) h += '<button class="btn primary" id="check"'+(sel.length?'':' disabled')+'>Kiểm tra</button>';
+  h += '<span class="sp"></span>';
+  if(vi < V.length-1) h += '<button class="btn'+(revealed?' primary':'')+'" id="next">Câu sau</button>';
+  h += '<button class="btn primary" id="finish">Nộp bài & xem kết quả</button></div></div>';
+  v.innerHTML = h;
+  v.querySelectorAll(".choice:not(.locked)").forEach(b => b.onclick = () => pick(b.dataset.k));
+  $("#prev").onclick = () => go(-1);
+  if($("#next")) $("#next").onclick = () => go(1);
+  if($("#check")) $("#check").onclick = () => { S.checked[id]=true; save(); render(); };
+  $("#finish").onclick = () => { if(confirm("Nộp bài và xem kết quả?")){ S.finished=true; save(); render(); window.scrollTo({top:0}); } };
+}
+function pick(k){
+  const d = q(), id = d[0], multi = isMulti(d);
+  let a = S.ans[id] ? S.ans[id].slice() : [];
+  if(multi){ a = a.includes(k) ? a.filter(x=>x!==k) : a.concat(k); }
+  else { a = [k]; if(S.mode==="practice") S.checked[id] = true; }
+  S.ans[id] = a.sort(); save(); render();
+}
+function go(n){ const V=vis(), i=V.indexOf(S.cur); S.cur = V[Math.max(0, Math.min(V.length-1, i+n))]; save(); render(); window.scrollTo({top:0}); }
+
+function renderResult(){
+  const done = S.order.map(i=>DATA[i]).filter(match);
+  const ok = done.filter(d=>S.ans[d[0]]?.length && isRight(d));
+  const bad = done.filter(d=>!(S.ans[d[0]]?.length && isRight(d)));
+  const pct = done.length ? Math.round(ok.length/done.length*100) : 0;
+  let h = '<div class="card res"><h2>Kết quả</h2><div class="score">'+ok.length+' / '+done.length+' <small style="font-size:1rem;font-weight:400;color:var(--muted)">('+pct+'%)</small></div>';
+  h += '<div class="ctrl"><button class="btn" id="back">Quay lại làm tiếp</button><button class="btn primary" id="again">Làm lại các câu sai</button></div>';
+  h += '<h3>Các câu chưa đúng (' + bad.length + ')</h3>';
+  bad.forEach(d=>{
+    const mine = S.ans[d[0]]?.length ? S.ans[d[0]].join(", ") : "chưa trả lời";
+    h += '<div class="rev"><b style="color:var(--ink)">Câu '+d[0]+'.</b> '+esc(d[1].split("\n")[0].slice(0,160))+(d[1].length>160?"…":"")+
+         '<br>Bạn chọn: <span class="you">'+mine+'</span> · Đáp án đúng: <b>'+d[3].split("").join(", ")+'</b></div>';
+  });
+  h += '</div>';
+  $("#view").innerHTML = h;
+  $("#back").onclick = () => { S.finished=false; save(); render(); };
+  $("#again").onclick = () => {
+    const wrongIds = new Set(bad.map(d=>d[0]));
+    S.order = S.order.filter(i=>wrongIds.has(DATA[i][0]));
+    S.filter = "all";
+    if(!S.order.length){ alert("Bạn đã đúng hết rồi!"); return; }
+    wrongIds.forEach(id=>{ delete S.ans[id]; delete S.checked[id]; });
+    S.cur=0; S.finished=false; save(); render();
+  };
+}
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+document.querySelectorAll("input[name=mode]").forEach(r => r.onchange = () => { S.mode = r.value; S.finished=false; save(); render(); });
+$("#shuf").onchange = () => { if(confirm("Trộn lại thứ tự sẽ làm lại bài từ đầu. Tiếp tục?")){ fresh(); save(); render(); } else $("#shuf").checked = S.shuffle; };
+$("#restart").onclick = () => { if(confirm("Xóa toàn bộ tiến độ và làm lại từ đầu?")){ fresh(); save(); render(); window.scrollTo({top:0}); } };
+$("#navToggle").onclick = () => $("#nav-wrap").classList.toggle("open");
+if(matchMedia("(max-width:820px)").matches) $("#navToggle").style.display = "";
+load();
+document.querySelector('input[name=mode][value='+S.mode+']').checked = true;
+$("#shuf").checked = !!S.shuffle;
+render();
+</script>
+</body>
+</html>
